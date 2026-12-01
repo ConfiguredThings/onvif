@@ -386,4 +386,25 @@ describe('Media', () => {
 			});
 		});
 	});
+	describe('createOSD and setOSD', () => {
+		// The IsPersistentText attribute each call sends, with the given options
+		const persistence = (method, options) => new Promise((resolve) => {
+			const request = cam._request;
+			cam._request = (opts, callback) => {
+				cam._request = request;
+				resolve(opts.body.match(/IsPersistentText="([^"]*)"/)[1]);
+				callback(new Error('stop'));
+			};
+			cam[method]({videoSourceConfigurationToken: 'token', OSDToken: 'osd', plaintext: 'text', ...options}, () => {});
+		});
+		for (const method of ['createOSD', 'setOSD']) {
+			it(`${method} should make the text persistent by default`, async () => {
+				assert.strictEqual(await persistence(method, {}), 'true');
+				assert.strictEqual(await persistence(method, {persistentText: true}), 'true');
+			});
+			it(`${method} should make the text non-persistent with persistentText false`, async () => {
+				assert.strictEqual(await persistence(method, {persistentText: false}), 'false');
+			});
+		}
+	});
 });

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `createOSD()` and `setOSD()` make the OSD's text persistent (`IsPersistentText="true"`) unless the new
+  `persistentText` option is `false`. They always sent `false`, so a device could drop the text when it restarted: an
+  Avigilon (firmware 5.42) then fails to create the empty plain text OSD and doesn't start streaming at all
+
 ## [0.8.0-23] - 2026-11-21
 
 ### Added
