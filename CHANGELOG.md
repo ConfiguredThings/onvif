@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0-24] - 2026-12-01
+
 ### Changed
 - `createOSD()` and `setOSD()` make the OSD's text persistent (`IsPersistentText="true"`) unless the new
   `persistentText` option is `false`. They always sent `false`, so a device could drop the text when it restarted: an
@@ -232,7 +234,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - getAudioEncoderConfigurationOptions() to take options rather that just a token
 
-[Unreleased]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-23...HEAD
+[Unreleased]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-24...HEAD
+[0.8.0-24]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-23...v0.8.0-24
 [0.8.0-23]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-22...v0.8.0-23
 [0.8.0-22]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-21...v0.8.0-22
 [0.8.0-21]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-20...v0.8.0-21
