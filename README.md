@@ -461,6 +461,28 @@ configuration object
 only be reached at an address that is already known. This doesn't change other discovery protocols the device may have,
 such as Bonjour (mDNS) or UPnP: ONVIF doesn't cover them, so use the vendor's own API (e.g. VAPIX on Axis)
 
+### Network hardening
+*Device.* Calls to turn off what a device doesn't need. Which of them a device supports is in the device service's
+capabilities from `getServices()` (`network.IPFilter`, `ZeroConfiguration`, `DynDNS`, `IPVersion6`). Each `set` call
+returns an error, without sending anything, if its argument is invalid. Some devices refuse or ignore parts of these
+requests, so read the setting back afterwards.
+
+- `getZeroConfiguration()`: `{interfaceToken, enabled, addresses}`, where `addresses` are the link-local (169.254.x.x)
+  addresses the device has. `setZeroConfiguration({interfaceToken, enabled})` turns them on or off
+- `getIPAddressFilter()`: `{type, IPv4Address, IPv6Address}`, where `type` is `'Allow'` (only these addresses can
+  connect) or `'Deny'` (these can't), and each address is `{address, prefixLength}`.
+  `setIPAddressFilter(filter)` replaces it; `addIPAddressFilter(filter)` and `removeIPAddressFilter(filter)` change it, and
+  need the filter's current type
+- `getDynamicDNS()`: `{type, name, TTL}`, where `type` is `'NoUpdate'`, `'ClientUpdates'` or `'ServerUpdates'`.
+  `setDynamicDNS({type: 'NoUpdate'})` turns it off
+- `setNetworkProtocols([{name, enabled, port}])`: turns `'HTTP'`, `'HTTPS'` or `'RTSP'` on or off and sets its port, or
+  an array of ports. Only the protocols given are changed. The `networkProtocols` from `getNetworkProtocols()` are in the same form
+- `setNetworkInterfaces()` sends only what it is given, so IPv6 can be turned off with
+  `{interfaceToken, networkInterface: {enabled: true, IPv6: {enabled: false}}}`
+
+Take care not to cut off the client making the change: turn plain HTTP off only once the `Cam` uses HTTPS, keep its
+address in an `'Allow'` filter, and remember that turning RTSP off stops streaming over RTSP.
+
 ### Advanced Security
 
 *Advanced Security.* Read and change the device's keystore: its keys, its certificates (including any loaded manually, e.g. through the

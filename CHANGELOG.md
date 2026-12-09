@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `getDiscoveryMode()` and `setDiscoveryMode(mode)`, to see and change whether the device answers WS-Discovery probes
   and sends Hello / Bye messages (`'Discoverable'` or `'NonDiscoverable'`). Other discovery protocols, such as Bonjour,
   aren't part of ONVIF
+- Device calls to turn off what a device doesn't need: `getZeroConfiguration()` / `setZeroConfiguration()` (link-local
+  addresses), `getIPAddressFilter()`, `setIPAddressFilter()`, `addIPAddressFilter()` and `removeIPAddressFilter()`,
+  `getDynamicDNS()` / `setDynamicDNS()`, and `setNetworkProtocols()` to turn HTTP, HTTPS or RTSP on or off and set their
+  ports. Each returns an error, without sending anything, if its argument is invalid
+
+### Changed
+- `setNetworkInterfaces()` sends an interface's manual address, `DHCP` and `AcceptRouterAdvert` only if they are given, so
+  IPv6 can be turned off with `IPv6: {enabled: false}`. It sent `undefined` for a missing `DHCP` or
+  `AcceptRouterAdvert`, and threw without a manual address
 
 ## [0.8.0-24] - 2026-12-01
 
