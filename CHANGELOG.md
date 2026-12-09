@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `getDiscoveryMode()` and `setDiscoveryMode(mode)`, to see and change whether the device answers WS-Discovery probes
+  and sends Hello / Bye messages (`'Discoverable'` or `'NonDiscoverable'`). Other discovery protocols, such as Bonjour,
+  aren't part of ONVIF
+
 ## [0.8.0-24] - 2026-12-01
 
 ### Changed

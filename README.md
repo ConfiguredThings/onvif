@@ -452,6 +452,15 @@ configuration object
 ### GetRecordingOptions(callback)
 *Recordings.* Get the information of a recording token. Needed in order to match a recordingToken with a sourceToken. Used with both **GetRecordings** and **GetReplayUri** will allow to retreive recordings from an [Onvif Profile G](https://www.onvif.org/profiles/profile-g/) device. Note: not all devices are 100% Onvif G compliant.
 
+### getDiscoveryMode(callback)
+*Device.* Whether the device answers WS-Discovery probes and sends Hello / Bye messages: `'Discoverable'` or
+`'NonDiscoverable'`. Also saved into `#discoveryMode` property
+
+### setDiscoveryMode(mode, callback)
+*Device.* Turn WS-Discovery on (`'Discoverable'`) or off (`'NonDiscoverable'`). A device that isn't discoverable can
+only be reached at an address that is already known. This doesn't change other discovery protocols the device may have,
+such as Bonjour (mDNS) or UPnP: ONVIF doesn't cover them, so use the vendor's own API (e.g. VAPIX on Axis)
+
 ### Advanced Security
 
 *Advanced Security.* Read and change the device's keystore: its keys, its certificates (including any loaded manually, e.g. through the

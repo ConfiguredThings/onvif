@@ -228,6 +228,48 @@ describe('Device', () => {
 		});
 	});
 
+	describe('getDiscoveryMode / setDiscoveryMode', () => {
+		it('getDiscoveryMode should return the mode', (done) => {
+			cam.getDiscoveryMode((err, mode) => {
+				assert.strictEqual(err, null);
+				assert.ok(['Discoverable', 'NonDiscoverable'].includes(mode));
+				assert.strictEqual(cam.discoveryMode, mode);
+				done();
+			});
+		});
+		if (synthTest) {
+			it('setDiscoveryMode should send the mode', (done) => {
+				const request = cam._request;
+				let body;
+				cam._request = function(options, callback) {
+					body = options.body;
+					return request.call(this, options, callback);
+				};
+				cam.setDiscoveryMode('NonDiscoverable', (err) => {
+					cam._request = request;
+					assert.strictEqual(err, null);
+					assert.ok(body.includes('<SetDiscoveryMode xmlns="http://www.onvif.org/ver10/device/wsdl">' +
+						'<DiscoveryMode>NonDiscoverable</DiscoveryMode></SetDiscoveryMode>'));
+					assert.strictEqual(cam.discoveryMode, 'NonDiscoverable');
+					done();
+				});
+			});
+		}
+		it('setDiscoveryMode should give an error, without sending anything, for another value', (done) => {
+			const request = cam._request;
+			let sent = false;
+			cam._request = function() {
+				sent = true;
+			};
+			cam.setDiscoveryMode('off', (err) => {
+				cam._request = request;
+				assert.ok(err instanceof Error);
+				assert.strictEqual(sent, false);
+				done();
+			});
+		});
+	});
+
 	describe('setSystemFactoryDefault', () => {
 		it('should request a soft factory default', (done) => {
 			cam.setSystemFactoryDefault((err) => {
