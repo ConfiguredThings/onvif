@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0-25] - 2026-12-09
+
 ### Added
 - `getDiscoveryMode()` and `setDiscoveryMode(mode)`, to see and change whether the device answers WS-Discovery probes
   and sends Hello / Bye messages (`'Discoverable'` or `'NonDiscoverable'`). Other discovery protocols, such as Bonjour,
@@ -248,7 +250,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - getAudioEncoderConfigurationOptions() to take options rather that just a token
 
-[Unreleased]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-24...HEAD
+[Unreleased]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-25...HEAD
+[0.8.0-25]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-24...v0.8.0-25
 [0.8.0-24]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-23...v0.8.0-24
 [0.8.0-23]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-22...v0.8.0-23
 [0.8.0-22]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-21...v0.8.0-22
