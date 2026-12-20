@@ -51,6 +51,26 @@ describe('Common functions', () => {
 			assert.throws(() => cam._request());
 			done();
 		});
+		it('should return an error, without sending anything, for a service the device does not have', async() => {
+			const { Cam: CamPromise } = require('../promises/cam');
+			const pcam = new CamPromise({ hostname: cam.hostname, port: cam.port, username: 'admin', password: '9999' });
+			await pcam.connect();
+			delete pcam.uri.events;
+			let sent = 0;
+			pcam.on('rawRequest', () => sent++);
+			await assert.rejects(pcam.getEventBrokers(), /ONVIF service not supported by the device: events/);
+			assert.strictEqual(sent, 0);
+			await pcam.getDeviceInformation();
+			await pcam.getScopes();
+			assert.strictEqual(sent, 2);
+		});
+		it('should still send device service requests when its address is not known', async() => {
+			const { Cam: CamPromise } = require('../promises/cam');
+			const pcam = new CamPromise({ hostname: cam.hostname, port: cam.port, username: 'admin', password: '9999' });
+			await pcam.connect();
+			delete pcam.uri.device;
+			await pcam.getUsers();
+		});
 		it('brokes when no callback is passed', (done) => {
 			assert.throws(() => cam._request({}));
 			done();
