@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- A request to a service the device doesn't have (one that isn't in the addresses from `getCapabilities()` or
+  `getServices()`), e.g. `getEventBrokers()` on a device with no events service, returns the error
+  `ONVIF service not supported by the device: <service>` without sending anything. It was sent to an invalid path, the
+  service's name, so it failed with a misleading `HTTP Error 400 Bad Request` or a timeout
+
 ## [0.8.0-25] - 2026-12-09
 
 ### Added
