@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0-26] - 2026-12-22
+
+### Removed
+- The `uuid` and `js-yaml` overrides in `package.json`, which are no longer needed: no package uses `uuid`, and the
+  `js-yaml` 3 that nyc's config loader now gets has no advisory
+
 ### Fixed
 - A request to a service the device doesn't have (one that isn't in the addresses from `getCapabilities()` or
   `getServices()`), e.g. `getEventBrokers()` on a device with no events service, returns the error
@@ -256,7 +262,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - getAudioEncoderConfigurationOptions() to take options rather that just a token
 
-[Unreleased]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-25...HEAD
+[Unreleased]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-26...HEAD
+[0.8.0-26]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-25...v0.8.0-26
 [0.8.0-25]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-24...v0.8.0-25
 [0.8.0-24]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-23...v0.8.0-24
 [0.8.0-23]: https://github.com/ConfiguredThings/onvif/compare/v0.8.0-22...v0.8.0-23

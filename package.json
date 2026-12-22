@@ -1,6 +1,6 @@
 {
   "name": "@configuredthings/onvif",
-  "version": "0.8.0-25",
+  "version": "0.8.0-26",
   "author": "Andrew D.Laptev <a.d.laptev@gmail.com>",
   "description": "Client to ONVIF NVT devices Profile S: cameras",
   "main": "lib/onvif.js",
@@ -71,8 +71,6 @@
     "nyc": "^18"
   },
   "overrides": {
-    "serialize-javascript": "^7.0.4",
-    "uuid": "^11.1.1",
-    "js-yaml": "^4.1.1"
+    "serialize-javascript": "^7.0.4"
   }
 }
